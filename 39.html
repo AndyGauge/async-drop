@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="Separate &quot;the cleanup is guaranteed to run&quot; (needs a runtime — impossible to promise) from &quot;you are forced to write it where it can run&quot; (compile-time — needs no runtime). The second is achievable; you bring your own runtime."/><!--]--> <!--[0--><meta property="og:title" content="Two guarantees, not one — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="Separate &quot;the cleanup is guaranteed to run&quot; (needs a runtime — impossible to promise) from &quot;you are forced to write it where it can run&quot; (compile-time — needs no runtime). The second is achievable; you bring your own runtime."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/39"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/39"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Two guarantees, not one — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="Separate &quot;the cleanup is guaranteed to run&quot; (needs a runtime — impossible to promise) from &quot;you are forced to write it where it can run&quot; (compile-time — needs no runtime). The second is achievable; you bring your own runtime."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./31" title="Previous chapter (Closing the union hole)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch IX</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter X</span> <span class="ch-title svelte-jot9ci">The dependency you can't resolve</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./42" title="Next chapter (Disclosure: who did what)"><span class="ch-jump-label">Ch XI</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./36" title="What Drop actually promises"><span class="sr svelte-jot9ci">36 — What Drop actually promises</span></a></li><li><a class="dot svelte-jot9ci" href="./37" title="Why async breaks the promise"><span class="sr svelte-jot9ci">37 — Why async breaks the promise</span></a></li><li><a class="dot svelte-jot9ci" href="./38" title="Why the language won’t just ship a runtime"><span class="sr svelte-jot9ci">38 — Why the language won’t just ship a runtime</span></a></li><li><a class="dot svelte-jot9ci active" href="./39" title="Two guarantees, not one" aria-current="page"><span class="sr svelte-jot9ci">39 — Two guarantees, not one</span></a></li><li><a class="dot svelte-jot9ci" href="./40" title="The option space, in tiers"><span class="sr svelte-jot9ci">40 — The option space, in tiers</span></a></li><li><a class="dot svelte-jot9ci" href="./41" title="Why it all reduces to the same wall"><span class="sr svelte-jot9ci">41 — Why it all reduces to the same wall</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">39</div> <h1 class="title svelte-jot9ci">Two guarantees, not one</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->The language can’t promise execution. It can promise you put the await where your runtime already is.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Here is where the apparent contradiction — &quot;you can’t guarantee async code runs without a runtime, and the language won’t standardize one&quot; — actually dissolves. The trick is that two different guarantees are being run together:</p><p>Guarantee A, execution: the async cleanup is promised to actually run. This genuinely requires a driver, the language genuinely will not standardize one, so the language genuinely cannot promise it. This is correct, and it is exactly why the implicit AsyncDrop model is stuck — it reaches for A and breaks at every sync drop site.</p><p>Guarantee B, obligation: you are forced to write the cleanup at a place where it can run. This needs no standardized runtime at all. boats’ linear types (a type that cannot be dropped implicitly) provide B: if you let the value go without writing conn.close().await, the program does not compile. And watch what that buys — by the time you have written .await, you are, by definition, inside async code, which is by definition already being driven by a runtime. The runtime requirement is satisfied automatically, by the user’s own runtime, the tokio or smol they already chose. The language never provides the engine; it just forces the cleanup to live where the engine already is. You bring your own runtime.</p><p>The asymmetry this exposes is the whole chapter in one line: sync Drop works precisely because it needs no driver; async cleanup’s dependence on an external one is what makes it categorically harder. And the honest ceiling stays true — even B cannot be promoted to a soundness guarantee. boats says it outright: code authors cannot rely on cancellation for soundness. You can make async cleanup forced-by-default and ergonomic; you can never make it something unsafe code may trust the way it trusts that sync Drop ran.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->Linear/undroppable types and &quot;cannot rely on cancellation for soundness&quot;: withoutboats, &quot;Asynchronous clean-up&quot;.<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://without.boats/blog/asynchronous-clean-up/" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>There are two different promises. &quot;Your cleanup will definitely run&quot; needs a runtime and can’t be promised. But &quot;you must write your cleanup somewhere it can run&quot; can be enforced by the compiler — and once you’ve written it in async code, your own runtime is already there to run it. The language doesn’t supply the engine; it just makes you park the cleanup next to yours.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./38" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">38</span> <span class="nav-title svelte-jot9ci">Why the language won’t just ship a runtime</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">4/6</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>39</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./40" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">40</span> <span class="nav-title svelte-jot9ci">The option space, in tiers</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

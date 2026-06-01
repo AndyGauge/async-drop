@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="AsyncDrop is RAII for async: cleanup that can .await, run automatically at scope exit."/><!--]--> <!--[0--><meta property="og:title" content="Where AsyncDrop fits — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="AsyncDrop is RAII for async: cleanup that can .await, run automatically at scope exit."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/02"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/02"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Where AsyncDrop fits — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="AsyncDrop is RAII for async: cleanup that can .await, run automatically at scope exit."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[-1--><span class="ch-jump disabled svelte-jot9ci"><span class="ch-jump-arrow svelte-jot9ci">←</span></span><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter I</span> <span class="ch-title svelte-jot9ci">Is async finished?</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./03" title="Next chapter (AsyncDrop, as it stands)"><span class="ch-jump-label">Ch II</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./01" title="The half that shipped"><span class="sr svelte-jot9ci">01 — The half that shipped</span></a></li><li><a class="dot svelte-jot9ci active" href="./02" title="Where AsyncDrop fits" aria-current="page"><span class="sr svelte-jot9ci">02 — Where AsyncDrop fits</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">02</div> <h1 class="title svelte-jot9ci">Where AsyncDrop fits</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Drop lets you clean up automatically. AsyncDrop lets that cleanup wait.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Rust&#39;s Drop is RAII: when a value leaves scope, its destructor runs — closing files, releasing locks, freeing memory — with no explicit call. But Drop::drop is synchronous. You cannot .await inside it.</p><p>In async code that is a real wall. A database transaction wants to await a COMMIT or ROLLBACK; a connection pool wants to await a release; a buffered writer wants to await a final flush. Today people fake it — block_on inside drop (risking deadlock), spawn a cleanup task (risking the work never running), or a manual async close() that users must remember to call (risking a leak).</p><p><strong>AsyncDrop</strong> is the proposed fix: a destructor that can .await, run automatically at scope exit. It is the missing piece for ergonomic async resource management — and it is unstable, incomplete, and the subject of this investigation.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->Tracking issue: rust-lang/rust#126482. Use cases gathered on the rust-lang Zulip (#wg-async).<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://github.com/rust-lang/rust/issues/126482" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>Normally Rust cleans up after you the instant a value is no longer needed. AsyncDrop is that same automatic cleanup, but for cleanup steps that themselves have to wait on the network or disk.</p><!----></div></aside><!--]--> <!--[0--><aside class="ch-next svelte-jot9ci"><div class="ch-next-label svelte-jot9ci">End of Chapter I</div> <a class="ch-next-link svelte-jot9ci" href="./03"><span class="ch-next-num svelte-jot9ci">Chapter II</span> <span class="ch-next-title svelte-jot9ci">AsyncDrop, as it stands</span> <span class="ch-next-arrow svelte-jot9ci">→</span></a></aside><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./01" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">01</span> <span class="nav-title svelte-jot9ci">The half that shipped</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">2/2</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>2</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./03" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">03</span> <span class="nav-title svelte-jot9ci">The trait</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

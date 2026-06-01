@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[-1--><!--]--> <!--[0--><meta property="og:title" content="Trait resolution is a solver — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/11"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/11"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Trait resolution is a solver — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./07" title="Previous chapter (Why it stalled)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch III</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter IV</span> <span class="ch-title svelte-jot9ci">The solver underneath</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./14" title="Next chapter (Measuring the real cost)"><span class="ch-jump-label">Ch V</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci active" href="./11" title="Trait resolution is a solver" aria-current="page"><span class="sr svelte-jot9ci">11 — Trait resolution is a solver</span></a></li><li><a class="dot svelte-jot9ci" href="./12" title="Programs that break the solver are non-starters"><span class="sr svelte-jot9ci">12 — Programs that break the solver are non-starters</span></a></li><li><a class="dot svelte-jot9ci" href="./13" title="Default auto traits, and the cost question"><span class="sr svelte-jot9ci">13 — Default auto traits, and the cost question</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[0--><aside class="ch-intro svelte-jot9ci"><div class="ch-intro-label svelte-jot9ci">Chapter IV</div> <h2 class="ch-intro-title svelte-jot9ci">The solver underneath</h2> <div class="ch-intro-body svelte-jot9ci"><!----><p>The blocker is &quot;the new trait solver&quot; and &quot;default auto traits&quot;. To know what those are — and what can and cannot be optimized — you have to look at the solver as a solver.</p><!----></div></aside><!--]--> <div class="number svelte-jot9ci">11</div> <h1 class="title svelte-jot9ci">Trait resolution is a solver</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->The compiler that checks your bounds is itself a solver, and it is solving a hard problem.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Rust&#39;s trait system is a logic-programming engine: types are values, traits are predicates, and the trait solver searches for a proof that your bounds hold. Crucially, that problem is <strong>undecidable</strong> in general — trait resolution is Turing-complete — so the compiler defends itself with a recursion limit and known structural shortcuts.</p><p>This matters for the async-drop story because the new trait solver (rustc_next_trait_solver, descended from Chalk) is being built precisely to make this engine sound, predictable, and fast enough to carry new obligations — like the ones async drop wants to add.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>When the compiler checks &quot;does this type satisfy these requirements?&quot;, it is running a little theorem prover. That prover is solving a problem that, in the worst case, no algorithm can finish — so it has guardrails.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./10" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">10</span> <span class="nav-title svelte-jot9ci">From async cleanup to a bound on every type</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">1/3</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>11</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./12" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">12</span> <span class="nav-title svelte-jot9ci">Programs that break the solver are non-starters</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

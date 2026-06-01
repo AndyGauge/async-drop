@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="A new UI test asserts the error; an old run-pass test loses its now-illegal case; miri’s mirror needs the same edit. The miri changes are fixtures only — and the suite could not be run locally."/><!--]--> <!--[0--><meta property="og:title" content="The tests, and the miri subtree — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="A new UI test asserts the error; an old run-pass test loses its now-illegal case; miri’s mirror needs the same edit. The miri changes are fixtures only — and the suite could not be run locally."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/34"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/34"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="The tests, and the miri subtree — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="A new UI test asserts the error; an old run-pass test loses its now-illegal case; miri’s mirror needs the same edit. The miri changes are fixtures only — and the suite could not be run locally."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./26" title="Previous chapter (The future the teams intend)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch VIII</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter IX</span> <span class="ch-title svelte-jot9ci">Closing the union hole</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./36" title="Next chapter (The dependency you can't resolve)"><span class="ch-jump-label">Ch X</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./31" title="Where a rule like this lives"><span class="sr svelte-jot9ci">31 — Where a rule like this lives</span></a></li><li><a class="dot svelte-jot9ci" href="./32" title="The change, line by line"><span class="sr svelte-jot9ci">32 — The change, line by line</span></a></li><li><a class="dot svelte-jot9ci" href="./33" title="Why it cannot break stable code"><span class="sr svelte-jot9ci">33 — Why it cannot break stable code</span></a></li><li><a class="dot svelte-jot9ci active" href="./34" title="The tests, and the miri subtree" aria-current="page"><span class="sr svelte-jot9ci">34 — The tests, and the miri subtree</span></a></li><li><a class="dot svelte-jot9ci" href="./35" title="Answering a reviewer"><span class="sr svelte-jot9ci">35 — Answering a reviewer</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">34</div> <h1 class="title svelte-jot9ci">The tests, and the miri subtree</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->The honest part: what was tested, what was only reasoned about, and why miri needs care.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Three test surfaces had to move together. First, a new compiletest UI test, tests/ui/async-await/async-drop/union.rs, that implements AsyncDrop for a union and asserts the new error with a //~ ERROR annotation; the expected output is generated by running the test with --bless and then reviewing the diff. The same test also implements sync Drop on a union and expects no error, documenting the asymmetry.</p><p>Second, the existing run-pass test async-drop-initial.rs contained an AsyncUnion that this change makes illegal — exactly the FIXME it resolves. That case (and its line of expected stdout) is removed, so the test goes back to green.</p><p>Third, and this is the part to be careful and honest about: miri keeps a mirror of that test, and a comment at the top of the rustc test explicitly says to keep the two in sync. miri is a <em>subtree</em>, not ordinary in-tree code — it has its own upstream repository. The edits made here are purely test fixtures: a deleted case in async-drop.rs and one removed line from each of its three expected-output files. No miri engine or interpreter code was touched, which is the category reviewers consider fragile. But the miri suite could not be executed in this environment — its bootstrap insisted on downloading a toolchain that failed checksum verification — so the claim &quot;the remaining miri test still passes&quot; is reasoning (the deleted case was the last independent step; the surviving output is unchanged in content and order), not a local run. That gap is stated plainly rather than papered over; CI is where it would be confirmed.</p><!----></div><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->The new UI test (abbreviated) and the miri fixture diffstat:<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-text svelte-jot9ci">// tests/ui/async-await/async-drop/union.rs
+union U { a: i32, b: u32 }
+impl Drop for U { fn drop(&amp;mut self) {} }          // allowed
+impl AsyncDrop for U {
+    //~^ ERROR the `AsyncDrop` trait may not be implemented for unions
+    async fn drop(self: Pin&lt;&amp;mut Self>) {}
+}
+
+miri fixture changes (NO engine code):
+  src/tools/miri/tests/pass/async-drop.rs                  | 21 ----  (deleted case)
+  src/tools/miri/tests/pass/async-drop.stack.stdout        |  1 -
+  src/tools/miri/tests/pass/async-drop.tree.stdout         |  1 -
+  src/tools/miri/tests/pass/async-drop.tree_implicit_writes.stdout | 1 -</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->UI suite tests/ui/async-await/async-drop: 31 passing at stage 1. miri: fixtures edited, suite not run locally (toolchain download failed verification).<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://github.com/AndyGauge/rust/pull/4/files" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>We added a test proving the new error appears, removed an old test that is now intentionally illegal, and made the matching edit in miri’s copy of that test. The miri edits only delete a no-longer-valid example — they do not touch miri’s delicate inner machinery. We could not run miri here, so we say so instead of pretending we did.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./33" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">33</span> <span class="nav-title svelte-jot9ci">Why it cannot break stable code</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">4/5</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>34</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./35" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">35</span> <span class="nav-title svelte-jot9ci">Answering a reviewer</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

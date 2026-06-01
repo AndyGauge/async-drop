@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="std compiles clean at every count; building it from source goes from 41s at one trait to 1m50s at sixteen."/><!--]--> <!--[0--><meta property="og:title" content="The whole standard library, across the dial — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="std compiles clean at every count; building it from source goes from 41s at one trait to 1m50s at sixteen."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/20"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/20"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="The whole standard library, across the dial — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="std compiles clean at every count; building it from source goes from 41s at one trait to 1m50s at sixteen."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./14" title="Previous chapter (Measuring the real cost)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch V</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter VI</span> <span class="ch-title svelte-jot9ci">Does it bite in practice?</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./22" title="Next chapter (So what do you actually do?)"><span class="ch-jump-label">Ch VII</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./18" title="Wall-clock lied: the benchmark does pay"><span class="sr svelte-jot9ci">18 — Wall-clock lied: the benchmark does pay</span></a></li><li><a class="dot svelte-jot9ci" href="./19" title="Two metrics, two truths"><span class="sr svelte-jot9ci">19 — Two metrics, two truths</span></a></li><li><a class="dot svelte-jot9ci active" href="./20" title="The whole standard library, across the dial" aria-current="page"><span class="sr svelte-jot9ci">20 — The whole standard library, across the dial</span></a></li><li><a class="dot svelte-jot9ci" href="./21" title="The real gate is migration, not minutes"><span class="sr svelte-jot9ci">21 — The real gate is migration, not minutes</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">20</div> <h1 class="title svelte-jot9ci">The whole standard library, across the dial</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->The realest code there is — all of std — tuned across 1, 2, 4, 7, 16.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Microbenchmarks are one thing; the standard library is the realest generic code in the ecosystem. After the specialization fix, <strong>std builds clean at every count</strong>, so the only thing the dial changes is time. Building std from source (core + alloc + std + compiler-builtins, libc, hashbrown, std_detect, proc_macro) at each count:</p><!----></div><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->Fresh build each time, from cargo&#39;s own timing:<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-text svelte-jot9ci">default traits   build std from source
+1                41s
+2                45s
+4                50s
+7                1m 04s
+16               1m 50s</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->build-std=std on the Linux stage1, fresh target each run; 0 errors at every count.<!----></span><!--]--> <!--[-1--><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>Compiling the entire standard library with the feature dialed up does take longer — roughly two and a half times as long at the extreme of sixteen invisible requirements as at one. But every build succeeded, and the one or two requirements async drop would actually use sit near the cheap end of that range. The dial is real and smooth, not a wall.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./19" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">19</span> <span class="nav-title svelte-jot9ci">Two metrics, two truths</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">3/4</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>20</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./21" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">21</span> <span class="nav-title svelte-jot9ci">The real gate is migration, not minutes</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

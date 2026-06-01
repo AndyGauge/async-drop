@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="A union has no async drop glue, so impl AsyncDrop for a union is a hole. The fix belongs in coherence — the same check that already validates Drop and AsyncDrop impls."/><!--]--> <!--[0--><meta property="og:title" content="Where a rule like this lives — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="A union has no async drop glue, so impl AsyncDrop for a union is a hole. The fix belongs in coherence — the same check that already validates Drop and AsyncDrop impls."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/31"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/31"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Where a rule like this lives — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="A union has no async drop glue, so impl AsyncDrop for a union is a hole. The fix belongs in coherence — the same check that already validates Drop and AsyncDrop impls."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./26" title="Previous chapter (The future the teams intend)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch VIII</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter IX</span> <span class="ch-title svelte-jot9ci">Closing the union hole</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./36" title="Next chapter (The dependency you can't resolve)"><span class="ch-jump-label">Ch X</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci active" href="./31" title="Where a rule like this lives" aria-current="page"><span class="sr svelte-jot9ci">31 — Where a rule like this lives</span></a></li><li><a class="dot svelte-jot9ci" href="./32" title="The change, line by line"><span class="sr svelte-jot9ci">32 — The change, line by line</span></a></li><li><a class="dot svelte-jot9ci" href="./33" title="Why it cannot break stable code"><span class="sr svelte-jot9ci">33 — Why it cannot break stable code</span></a></li><li><a class="dot svelte-jot9ci" href="./34" title="The tests, and the miri subtree"><span class="sr svelte-jot9ci">34 — The tests, and the miri subtree</span></a></li><li><a class="dot svelte-jot9ci" href="./35" title="Answering a reviewer"><span class="sr svelte-jot9ci">35 — Answering a reviewer</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[0--><aside class="ch-intro svelte-jot9ci"><div class="ch-intro-label svelte-jot9ci">Chapter IX</div> <h2 class="ch-intro-title svelte-jot9ci">Closing the union hole</h2> <div class="ch-intro-body svelte-jot9ci"><!----><p>Chapter 8 named the union restriction as the one bounded, sanctioned piece a first contribution could close. This chapter is the walkthrough of actually doing it — the mechanism, the patch, the safety reasoning, the tests, and how to defend it in review. It is written to teach, so that the contribution can be owned and explained, not merely vouched for.</p><!----></div></aside><!--]--> <div class="number svelte-jot9ci">31</div> <h1 class="title svelte-jot9ci">Where a rule like this lives</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Before writing a line, find the one place the compiler already decides who may implement Drop.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>The hole is narrow and exact: today you can write impl AsyncDrop for a union, and the compiler accepts it and even runs the async destructor — even though a union has no async drop glue, so in a synchronous context that cleanup is silently skipped. Synchronous Drop on a union is fine and stays fine; only the async case is wrong.</p><p>To fix it you first have to know where Rust decides who is allowed to implement these traits. That decision is coherence checking, in compiler/rustc_hir_analysis/src/coherence/builtin.rs. A function called check_trait runs a list of per-trait validators, each keyed to a lang item. Two lines of that list matter here: Drop and AsyncDrop are wired to the <em>same</em> validator, visit_implementation_of_drop. So the place that already says &quot;a destructor may only be implemented for a local struct, enum, or union&quot; is exactly the place to add &quot;...but async destructors may not be implemented for unions.&quot;</p><p>The one subtlety is that the shared validator needs to know <em>which</em> of the two traits it is currently checking. It does: the Checker struct carries trait_def_id, the def-id of the trait being implemented. That is the hook the new rule uses to fire for AsyncDrop only, leaving sync Drop untouched.</p><!----></div><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->The existing wiring (coherence/builtin.rs). Note the two checks sharing one validator, and that the Checker remembers which trait it is checking:<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">pub(super) fn check_trait&lt;'tcx>(...) -> Result&lt;(), ErrorGuaranteed> {
+    let lang_items = tcx.lang_items();
+    let checker = Checker { tcx, trait_def_id, impl_def_id, impl_header };
+    checker.check(lang_items.drop_trait(), visit_implementation_of_drop)?;
+    checker.check(lang_items.async_drop_trait(), visit_implementation_of_drop)?;  // same fn
+    checker.check(lang_items.copy_trait(), visit_implementation_of_copy)?;
+    ...
+}
+
+// The validator only runs if the impl's trait matches the key:
+impl&lt;'tcx> Checker&lt;'tcx> {
+    fn check(&amp;self, trait_def_id: Option&lt;DefId>, f: ...) -> ... {
+        if Some(self.trait_def_id) == trait_def_id { f(self) } else { Ok(()) }
+    }
+}</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->Hook: compiler/rustc_hir_analysis/src/coherence/builtin.rs, fn check_trait / visit_implementation_of_drop. Both Drop and AsyncDrop route through the same validator.<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://github.com/AndyGauge/rust/pull/4/files" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>There is one room in the compiler where it checks &quot;are you even allowed to write this kind of destructor?&quot; Both normal and async destructors are checked in that same room, and the room already knows which kind it is looking at. So that is where we add the one new rule, instead of inventing a new place.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./30" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">30</span> <span class="nav-title svelte-jot9ci">The dissent, and what "intended" honestly means</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">1/5</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>31</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./32" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">32</span> <span class="nav-title svelte-jot9ci">The change, line by line</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

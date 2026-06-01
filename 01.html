@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="async/await stabilized in 2019; the ergonomic frontier today is async cleanup, not async syntax."/><!--]--> <!--[0--><meta property="og:title" content="The half that shipped — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="async/await stabilized in 2019; the ergonomic frontier today is async cleanup, not async syntax."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/01"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/01"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="The half that shipped — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="async/await stabilized in 2019; the ergonomic frontier today is async cleanup, not async syntax."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[-1--><span class="ch-jump disabled svelte-jot9ci"><span class="ch-jump-arrow svelte-jot9ci">←</span></span><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter I</span> <span class="ch-title svelte-jot9ci">Is async finished?</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./03" title="Next chapter (AsyncDrop, as it stands)"><span class="ch-jump-label">Ch II</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci active" href="./01" title="The half that shipped" aria-current="page"><span class="sr svelte-jot9ci">01 — The half that shipped</span></a></li><li><a class="dot svelte-jot9ci" href="./02" title="Where AsyncDrop fits"><span class="sr svelte-jot9ci">02 — Where AsyncDrop fits</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[0--><aside class="ch-intro svelte-jot9ci"><div class="ch-intro-label svelte-jot9ci">Chapter I</div> <h2 class="ch-intro-title svelte-jot9ci">Is async finished?</h2> <div class="ch-intro-body svelte-jot9ci"><!----><p>Rust shipped async/await in 2019. The interesting question six years on is what it still cannot express — and why one of the gaps, async destruction, is harder than it looks.</p><!----></div></aside><!--]--> <div class="number svelte-jot9ci">01</div> <h1 class="title svelte-jot9ci">The half that shipped</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->async/await is done. Async <em>cleanup</em> is not.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Rust stabilized async/await in 1.39 (2019), and the pieces people once tracked as &quot;blockers&quot; have mostly landed: async fn in traits (1.75), async closures (1.85), return-position impl Trait in traits (1.75). The old <a href="https://areweasyncyet.rs/" target="_blank" rel="noopener noreferrer">areweasyncyet</a> checklist reads, today, as almost entirely checked.</p><p>What did <strong>not</strong> finish is the part that does not show up in a syntax cheat-sheet: running asynchronous work when a value goes out of scope. That is the gap this book is about.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>Writing async code is a solved problem. Cleaning up async resources automatically when you are done with them is not — and that turns out to be the deep, unfinished part.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[-1--><a href="./" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">Cover</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">1/2</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>1</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./02" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">02</span> <span class="nav-title svelte-jot9ci">Where AsyncDrop fits</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

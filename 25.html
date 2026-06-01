@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="We measured the cheap half of one blocker (compile cost) and found it manageable. The hard half — soundness for the sync-drop case — is untouched."/><!--]--> <!--[0--><meta property="og:title" content="Where that leaves async drop — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="We measured the cheap half of one blocker (compile cost) and found it manageable. The hard half — soundness for the sync-drop case — is untouched."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/25"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/25"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Where that leaves async drop — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="We measured the cheap half of one blocker (compile cost) and found it manageable. The hard half — soundness for the sync-drop case — is untouched."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./18" title="Previous chapter (Does it bite in practice?)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch VI</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter VII</span> <span class="ch-title svelte-jot9ci">So what do you actually do?</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./26" title="Next chapter (The future the teams intend)"><span class="ch-jump-label">Ch VIII</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./22" title="The 4334 errors are a mirage"><span class="sr svelte-jot9ci">22 — The 4334 errors are a mirage</span></a></li><li><a class="dot svelte-jot9ci" href="./23" title="What would actually move this"><span class="sr svelte-jot9ci">23 — What would actually move this</span></a></li><li><a class="dot svelte-jot9ci" href="./24" title="What this work does and does not show"><span class="sr svelte-jot9ci">24 — What this work does and does not show</span></a></li><li><a class="dot svelte-jot9ci active" href="./25" title="Where that leaves async drop" aria-current="page"><span class="sr svelte-jot9ci">25 — Where that leaves async drop</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">25</div> <h1 class="title svelte-jot9ci">Where that leaves async drop</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->One objection weakened. The real blocker untouched.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Pull it together, carefully, because it is easy to overstate. What this work measured is one dimension — compile-time cost — of one mechanism (default auto traits), using <strong>empty placeholder traits</strong>, on the <strong>old</strong> solver. On that narrow question the news is genuinely good: the cost is modest and linear, std builds clean after a single specialization fix, and the 4334-error wall turned out to be a flagged-vs-unflagged boundary artifact. That is worth knowing, because cost was a stated reason the effort stalled. It removes one objection.</p><p>It is not the hard part. The hard part is <strong>soundness</strong>: making the type system prevent — or even just detect — an async-drop value being dropped in synchronous code, where its cleanup cannot run and is silently skipped (chapter 2 showed this happening, with no error). That problem is unsolved here. The placeholders enforce nothing; the real default auto trait that would encode async-drop-ness is unbuilt; the new trait solver it depends on is unfinished; and nothing was shown about third-party libraries.</p><p>So the honest summary is small. The cheap half of one of several blockers is cheaper than feared. That is a real but narrow result. It does not mean async drop is close, and this book should not leave you thinking it is.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->A narrow measurement, not a verdict on the feature.<!----></span><!--]--> <!--[-1--><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>Be reserved about this. The pleasant surprise is only that one specific cost — compiling code with the extra requirement switched on — is smaller than people worried. The genuinely hard problem, stopping you from losing async cleanup when a value is discarded in ordinary synchronous code, is not solved here and is not close. We checked the easy half of one of the locks on the door; the hard locks are untouched.</p><!----></div></aside><!--]--> <!--[0--><aside class="ch-next svelte-jot9ci"><div class="ch-next-label svelte-jot9ci">End of Chapter VII</div> <a class="ch-next-link svelte-jot9ci" href="./26"><span class="ch-next-num svelte-jot9ci">Chapter VIII</span> <span class="ch-next-title svelte-jot9ci">The future the teams intend</span> <span class="ch-next-arrow svelte-jot9ci">→</span></a></aside><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./24" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">24</span> <span class="nav-title svelte-jot9ci">What this work does and does not show</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">4/4</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>25</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./26" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">26</span> <span class="nav-title svelte-jot9ci">Two roads, one of them not yet chosen</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

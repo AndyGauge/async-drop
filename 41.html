@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="The language can derive and hand over the cleanup, but cannot force values to stay reachable. That last step is either a library discipline (structured concurrency) or a language feature (linear types) — which is the unresolved fork."/><!--]--> <!--[0--><meta property="og:title" content="Why it all reduces to the same wall — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="The language can derive and hand over the cleanup, but cannot force values to stay reachable. That last step is either a library discipline (structured concurrency) or a language feature (linear types) — which is the unresolved fork."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/41"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/41"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Why it all reduces to the same wall — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="The language can derive and hand over the cleanup, but cannot force values to stay reachable. That last step is either a library discipline (structured concurrency) or a language feature (linear types) — which is the unresolved fork."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./31" title="Previous chapter (Closing the union hole)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch IX</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter X</span> <span class="ch-title svelte-jot9ci">The dependency you can't resolve</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./42" title="Next chapter (Disclosure: who did what)"><span class="ch-jump-label">Ch XI</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./36" title="What Drop actually promises"><span class="sr svelte-jot9ci">36 — What Drop actually promises</span></a></li><li><a class="dot svelte-jot9ci" href="./37" title="Why async breaks the promise"><span class="sr svelte-jot9ci">37 — Why async breaks the promise</span></a></li><li><a class="dot svelte-jot9ci" href="./38" title="Why the language won’t just ship a runtime"><span class="sr svelte-jot9ci">38 — Why the language won’t just ship a runtime</span></a></li><li><a class="dot svelte-jot9ci" href="./39" title="Two guarantees, not one"><span class="sr svelte-jot9ci">39 — Two guarantees, not one</span></a></li><li><a class="dot svelte-jot9ci" href="./40" title="The option space, in tiers"><span class="sr svelte-jot9ci">40 — The option space, in tiers</span></a></li><li><a class="dot svelte-jot9ci active" href="./41" title="Why it all reduces to the same wall" aria-current="page"><span class="sr svelte-jot9ci">41 — Why it all reduces to the same wall</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">41</div> <h1 class="title svelte-jot9ci">Why it all reduces to the same wall</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Every path ends at the same place: keeping the value reachable. Pick a library discipline or a new type.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Pull the threads together and they meet at one knot. The language can do the part derived from the types: decide what needs async dropping, generate the glue, and hand an executor a future it can drive (async_drop_in_place). What the language cannot do, by itself, is guarantee the value is still reachable by something that can drive it at the moment it is dropped. That reachability is the whole problem, and there are only two ways to secure it:</p><p>A library discipline — structured concurrency — that keeps every value inside an owning scope so nothing escapes; this is why the major change proposal’s stated goal is &quot;scoped tasks and/or structured concurrency,&quot; and it is where the first genuinely useful async-drop deployments will likely live. Or a language feature — linear types — that makes the compiler refuse to let a value escape un-cleaned. The first is opt-in and best-effort and breaks at the edges; the second is airtight but is a larger change than async drop itself, and even it cannot reach soundness-level trust.</p><p>That is why this has stayed unresolved despite mature executors and mostly-working codegen. It is not a missing optimization or an unwritten pass. It is a fork between two disciplines for keeping a value reachable, and the team has not chosen — which is exactly the fork chapter 8 described, now derived from the ground up rather than asserted. Whichever way it goes, the silent-fallback corner, and the abort/exit/forget corner beyond it, will not fully close. The reserved reading is the right one: async drop can be made to work, well, within a discipline; it cannot be made into the unconditional guarantee that ordinary Drop is, because ordinary Drop’s guarantee was always built on needing nothing, and async cleanup needs a runtime.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->The fork (in-tree experiment vs linear types) is unresolved; see chapter 8 and compiler-team#727’s structured-concurrency goal. This chapter derives, rather than asserts, why.<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://github.com/rust-lang/compiler-team/issues/727" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>Everything comes back to one thing: making sure the value can still be cleaned up at the moment you let it go. You can get there with a strict coding pattern (keep everything owned by a scope) or with a brand-new kind of type the compiler controls. Both work in their lane; neither makes async cleanup as ironclad as ordinary cleanup, because ordinary cleanup never needed anything in the first place.</p><!----></div></aside><!--]--> <!--[0--><aside class="ch-next svelte-jot9ci"><div class="ch-next-label svelte-jot9ci">End of Chapter X</div> <a class="ch-next-link svelte-jot9ci" href="./42"><span class="ch-next-num svelte-jot9ci">Chapter XI</span> <span class="ch-next-title svelte-jot9ci">Disclosure: who did what</span> <span class="ch-next-arrow svelte-jot9ci">→</span></a></aside><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./40" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">40</span> <span class="nav-title svelte-jot9ci">The option space, in tiers</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">6/6</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>41</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./42" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">42</span> <span class="nav-title svelte-jot9ci">What this book is</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="std ships the async contract (Future, Waker), not an engine — for real reasons. And &quot;reboot a runtime inside drop&quot; deadlocks. So you can’t fix this by adding a runtime."/><!--]--> <!--[0--><meta property="og:title" content="Why the language won’t just ship a runtime — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="std ships the async contract (Future, Waker), not an engine — for real reasons. And &quot;reboot a runtime inside drop&quot; deadlocks. So you can’t fix this by adding a runtime."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/38"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/38"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Why the language won’t just ship a runtime — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="std ships the async contract (Future, Waker), not an engine — for real reasons. And &quot;reboot a runtime inside drop&quot; deadlocks. So you can’t fix this by adding a runtime."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./31" title="Previous chapter (Closing the union hole)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch IX</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter X</span> <span class="ch-title svelte-jot9ci">The dependency you can't resolve</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./42" title="Next chapter (Disclosure: who did what)"><span class="ch-jump-label">Ch XI</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./36" title="What Drop actually promises"><span class="sr svelte-jot9ci">36 — What Drop actually promises</span></a></li><li><a class="dot svelte-jot9ci" href="./37" title="Why async breaks the promise"><span class="sr svelte-jot9ci">37 — Why async breaks the promise</span></a></li><li><a class="dot svelte-jot9ci active" href="./38" title="Why the language won’t just ship a runtime" aria-current="page"><span class="sr svelte-jot9ci">38 — Why the language won’t just ship a runtime</span></a></li><li><a class="dot svelte-jot9ci" href="./39" title="Two guarantees, not one"><span class="sr svelte-jot9ci">39 — Two guarantees, not one</span></a></li><li><a class="dot svelte-jot9ci" href="./40" title="The option space, in tiers"><span class="sr svelte-jot9ci">40 — The option space, in tiers</span></a></li><li><a class="dot svelte-jot9ci" href="./41" title="Why it all reduces to the same wall"><span class="sr svelte-jot9ci">41 — Why it all reduces to the same wall</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">38</div> <h1 class="title svelte-jot9ci">Why the language won’t just ship a runtime</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->The obvious fix — give std a runtime, or start one in drop — is the one that can’t work.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>The natural reaction is: fine, then the language should provide a runtime, or the sync fallback should just start one and drive the async cleanup. Both dead-end, and seeing why is the turning point.</p><p>std deliberately ships only the contract — Future, Poll, Context, Waker, and async/await syntax — not the executor or the I/O reactor. Four reasons, roughly in order of weight: there is no one-size-fits-all (a multi-threaded server, a bare-metal microcontroller with no allocator, and a browser WASM app cannot share one design); std must work on no_std targets that have no epoll at all; anything in std is stabilized for life, and the async ecosystem was and is still moving; and systems programmers refuse to give up control of the scheduler and I/O backend. And runtimes are not interchangeable anyway: the futures compose because everyone shares the Waker contract, but the I/O leaves do not — a tokio socket is bound to tokio’s reactor and cannot be driven by another.</p><p>So could the sync fallback just block_on the async cleanup on some runtime? This is the hack people use today, and it fails as a general mechanism for sharp reasons. In async code you usually drop things while already on an executor’s worker thread, and starting a nested block_on there is forbidden — tokio panics, and even when it does not, blocking that thread to drive a future whose wakeups depend on a reactor running on the same thread deadlocks. The compiler is runtime-agnostic, so it cannot pick or build the right executor, and the cleanup’s I/O leaf needs its specific reactor anyway. And none of it exists on no_std. The deeper point: a destructor that is only correct if the caller happens to be in the right context is something the compiler cannot check — and Rust enforces correctness, it does not depend on it.</p><!----></div><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->The tempting fix, and why it detonates:<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">impl Drop for Connection {
+    fn drop(&amp;mut self) {
+        some_runtime::block_on(self.send_goodbye()); // drive async cleanup
+    }
+}
+
+// In the common case you are ALREADY inside a runtime:
+thread 'main' panicked: Cannot start a runtime from within a runtime.
+
+// And even where it doesn't panic, you block the worker thread that the
+// cleanup future needs woken by -> deadlock.</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->std ships the contract, not the engine; runtimes share Future/Waker but not I/O reactors. Nested block_on is forbidden (tokio). Enforce-vs-depend-on is the recurring principle.<!----></span><!--]--> <!--[-1--><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>You can’t fix it by giving the standard library a runtime — there is no single runtime that fits phones, servers, microcontrollers, and browsers, and the standard library has to fit all of them. And you can’t start a runtime inside cleanup either: you are usually already inside one, and doing that locks the program up.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./37" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">37</span> <span class="nav-title svelte-jot9ci">Why async breaks the promise</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">3/6</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>38</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./39" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">39</span> <span class="nav-title svelte-jot9ci">Two guarantees, not one</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[-1--><!--]--> <!--[0--><meta property="og:title" content="Tested — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/16"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/16"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Tested — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./11" title="Previous chapter (The solver underneath)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch IV</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter V</span> <span class="ch-title svelte-jot9ci">Measuring the real cost</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./18" title="Next chapter (Does it bite in practice?)"><span class="ch-jump-label">Ch VI</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./14" title="A flag you can sweep"><span class="sr svelte-jot9ci">14 — A flag you can sweep</span></a></li><li><a class="dot svelte-jot9ci" href="./15" title="The cost is linear"><span class="sr svelte-jot9ci">15 — The cost is linear</span></a></li><li><a class="dot svelte-jot9ci active" href="./16" title="Tested" aria-current="page"><span class="sr svelte-jot9ci">16 — Tested</span></a></li><li><a class="dot svelte-jot9ci" href="./17" title="The artifact"><span class="sr svelte-jot9ci">17 — The artifact</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">16</div> <h1 class="title svelte-jot9ci">Tested</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->A measurement tool is only trustworthy if its behavior is pinned by tests.<!----></p><!--]--> <!--[-1--><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->Two UI tests pin the semantics. Gating: a type that opts out of only the 7th default trait is accepted when 4 are active and rejected when 7 are. Same code, same type — the flag flips trait 7 from inactive to active.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">struct OptOut7;
+impl !Da7 for OptOut7 {}     // auto-implements Da1..=Da6; not Da7
+fn needs&lt;T>(_: T) {}
+fn main() {
+    needs(OptOut7);
+    //[count7]~^ ERROR the trait bound OptOut7: Da7 is not satisfied
+}</code></pre></li><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">02</div> <div class="step-prose svelte-jot9ci"><!---->Clamp safety: asking for 200 default traits must clamp to 16 with no internal compiler error, and trait 16 must still be active under the clamp. Writing the tests also caught a real subtlety — the no_core scaffold trips the private_bounds lint, handled with a scoped allow.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">//@ compile-flags: -Zexperimental-default-bounds -Zexperimental-default-bounds-count=200
+// OptOut16 must be rejected on Da16 -> proves clamp-to-16, no out-of-bounds panic</code></pre></li><!--]--></ol><!--]--> <!--[-1--><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>The dial comes with tests proving it actually selects the right number of requirements, and that turning it past its maximum is safe rather than crashing the compiler.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./15" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">15</span> <span class="nav-title svelte-jot9ci">The cost is linear</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">3/4</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>16</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./17" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">17</span> <span class="nav-title svelte-jot9ci">The artifact</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

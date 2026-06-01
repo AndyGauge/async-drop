@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[-1--><!--]--> <!--[0--><meta property="og:title" content="Programs that break the solver are non-starters — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/12"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/12"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Programs that break the solver are non-starters — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./07" title="Previous chapter (Why it stalled)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch III</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter IV</span> <span class="ch-title svelte-jot9ci">The solver underneath</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./14" title="Next chapter (Measuring the real cost)"><span class="ch-jump-label">Ch V</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./11" title="Trait resolution is a solver"><span class="sr svelte-jot9ci">11 — Trait resolution is a solver</span></a></li><li><a class="dot svelte-jot9ci active" href="./12" title="Programs that break the solver are non-starters" aria-current="page"><span class="sr svelte-jot9ci">12 — Programs that break the solver are non-starters</span></a></li><li><a class="dot svelte-jot9ci" href="./13" title="Default auto traits, and the cost question"><span class="sr svelte-jot9ci">13 — Default auto traits, and the cost question</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">12</div> <h1 class="title svelte-jot9ci">Programs that break the solver are non-starters</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->You can hand the solver an unsolvable program — but it teaches nothing about performance.<!----></p><!--]--> <!--[-1--><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->You can make trait resolution overflow: proving T: A requires proving (T,): A, forever. The compiler emits E0275 with a comically deep nested type. This is undecidability showing up inside the type checker.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">trait A {}
+impl&lt;T> A for T where (T,): A {} // T: A needs (T,): A needs ((T,),): A ...
+fn needs&lt;T: A>() {}
+fn main() { needs::&lt;()>(); } // error[E0275]: overflow evaluating the requirement</code></pre></li><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">02</div> <div class="step-prose svelte-jot9ci"><!---->You can even make it spend exponential time: type-level Fibonacci, where fib(n) as a unary number is exponentially large. Measured: fib(16)=0.34s, fib(19)=2.4s, fib(22)=100s. No solver can beat an exponential-size answer.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">// fib(n+2) = fib(n+1) + fib(n), encoded in trait impls over Peano types.
+// fib(22) takes ~100s to compile; fib(24) does not finish in two minutes.</code></pre></li><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">03</div> <div class="step-prose svelte-jot9ci"><!---->These are dead ends for the question that matters. They exploit fundamental limits — undecidability, exponential output — not solver inefficiency. Tested under the new solver, every one behaves identically. The walls do not move; a better solver cannot make an unsolvable problem solvable.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">// lesson: to study performance you need realistic, SOLVABLE problems --
+// not adversarial ones, the way a hand-crafted SAT instance defeats any solver.</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->Breakers verified on nightly 1.98, old solver and -Znext-solver.<!----></span><!--]--> <!--[-1--><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>It is easy to write tiny programs that make the compiler hang or overflow. But those are like trick questions with no answer — they tell you nothing about how to make the compiler faster on real code.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./11" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">11</span> <span class="nav-title svelte-jot9ci">Trait resolution is a solver</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">2/3</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>12</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./13" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">13</span> <span class="nav-title svelte-jot9ci">Default auto traits, and the cost question</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

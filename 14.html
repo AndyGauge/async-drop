@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[-1--><!--]--> <!--[0--><meta property="og:title" content="A flag you can sweep — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/14"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/14"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="A flag you can sweep — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./11" title="Previous chapter (The solver underneath)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch IV</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter V</span> <span class="ch-title svelte-jot9ci">Measuring the real cost</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./18" title="Next chapter (Does it bite in practice?)"><span class="ch-jump-label">Ch VI</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci active" href="./14" title="A flag you can sweep" aria-current="page"><span class="sr svelte-jot9ci">14 — A flag you can sweep</span></a></li><li><a class="dot svelte-jot9ci" href="./15" title="The cost is linear"><span class="sr svelte-jot9ci">15 — The cost is linear</span></a></li><li><a class="dot svelte-jot9ci" href="./16" title="Tested"><span class="sr svelte-jot9ci">16 — Tested</span></a></li><li><a class="dot svelte-jot9ci" href="./17" title="The artifact"><span class="sr svelte-jot9ci">17 — The artifact</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[0--><aside class="ch-intro svelte-jot9ci"><div class="ch-intro-label svelte-jot9ci">Chapter V</div> <h2 class="ch-intro-title svelte-jot9ci">Measuring the real cost</h2> <div class="ch-intro-body svelte-jot9ci"><!----><p>A contribution-shaped artifact: instead of unsolvable programs, a tool to measure the real blocker — built, tested, and opened as a pull request.</p><!----></div></aside><!--]--> <div class="number svelte-jot9ci">14</div> <h1 class="title svelte-jot9ci">A flag you can sweep</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Hard-coded at four, the cost-per-trait curve needs one rebuild per data point. Make it a knob.<!----></p><!--]--> <!--[-1--><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->The experiment hard-coded four default auto traits, so measuring &quot;cost per trait&quot; meant recompiling rustc for each count. The fix: a pool of up to 16 lang-item traits and a flag selecting how many are active — one build, full sweep.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">// rustc_middle/src/ty/context.rs
+pub fn default_traits(self) -> &amp;'static [LangItem] {
+    static POOL: [LangItem; 16] = [ /* DefaultTrait1 .. DefaultTrait16 */ ];
+    if self.sess.opts.unstable_opts.experimental_default_bounds {
+        let n = self.sess.opts.unstable_opts
+            .experimental_default_bounds_count.min(POOL.len());
+        &amp;POOL[..n]
+    } else { &amp;[] }
+}</code></pre></li><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">02</div> <div class="step-prose svelte-jot9ci"><!---->New flag, default 4 (backwards compatible), max 16, clamped so a count above the pool cannot panic. Four small edits: symbols, lang items, the option, and the selector above.<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-rust svelte-jot9ci">// rustc_session/src/options.rs
+experimental_default_bounds_count: usize = (4, parse_number, [TRACKED],
+    "number of experimental default auto trait bounds to add, max 16 (default: 4)"),</code></pre></li><!--]--></ol><!--]--> <!--[-1--><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>To measure the cost of N invisible requirements, you want to dial N up and down freely. So the first contribution is a dial: a compiler flag that picks how many of these traits are switched on.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./13" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">13</span> <span class="nav-title svelte-jot9ci">Default auto traits, and the cost question</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">1/4</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>14</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./15" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">15</span> <span class="nav-title svelte-jot9ci">The cost is linear</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

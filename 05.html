@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[-1--><!--]--> <!--[0--><meta property="og:title" content="It lowers to a coroutine — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/05"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/05"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="It lowers to a coroutine — Async Drop"/><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./01" title="Previous chapter (Is async finished?)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch I</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter II</span> <span class="ch-title svelte-jot9ci">AsyncDrop, as it stands</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./07" title="Next chapter (Why it stalled)"><span class="ch-jump-label">Ch III</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./03" title="The trait"><span class="sr svelte-jot9ci">03 — The trait</span></a></li><li><a class="dot svelte-jot9ci" href="./04" title="It runs — and silently does not"><span class="sr svelte-jot9ci">04 — It runs — and silently does not</span></a></li><li><a class="dot svelte-jot9ci active" href="./05" title="It lowers to a coroutine" aria-current="page"><span class="sr svelte-jot9ci">05 — It lowers to a coroutine</span></a></li><li><a class="dot svelte-jot9ci" href="./06" title="Two gaps, and what testing them showed"><span class="sr svelte-jot9ci">06 — Two gaps, and what testing them showed</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">05</div> <h1 class="title svelte-jot9ci">It lowers to a coroutine</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Async drop is not special codegen — it is rewritten into an ordinary future.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>Following the lowering through the compiler: a type query (needs_async_drop) decides a value needs async destruction; MIR drop elaboration turns the Drop terminator into a pin / call / poll sequence; shim synthesis builds the drop <strong>coroutine</strong> and its poll; and the coroutine state transform expands it into a real state machine.</p><p>The key insight: <strong>async drop is lowered onto the same coroutine machinery that backs every async fn.</strong> That is why it conceptually sits behind coroutines and gen blocks, and why the coroutine&#39;s state layout leaks into observable behavior — a recurring source of fragility FIXMEs.</p><!----></div><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>The compiler does not invent a new mechanism for async cleanup. It quietly turns your async destructor into a normal async state machine — the same kind it builds for any async function.</p><!----></div></aside><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./04" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">04</span> <span class="nav-title svelte-jot9ci">It runs — and silently does not</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">3/4</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>5</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./06" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">06</span> <span class="nav-title svelte-jot9ci">Two gaps, and what testing them showed</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

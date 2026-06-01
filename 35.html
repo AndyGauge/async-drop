@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Async Drop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..900;1,9..144,200..900&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link href="./_app/immutable/entry/start.WDkoo8__.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Cj5R1TMg.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DepbAmbQ.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BXie7WQa.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.VqAqB6Cu.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWj6FrbW.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCC3zwwz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ClJOtubz.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/EAj2H0l5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DOkTh9Hf.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.Ci0XtmQb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCldpwEa.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CjH9OvAi.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/Dp2D1-8H.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BtPLgip9.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT50NyKM.js" rel="modulepreload">
+		<!--1brxbv9--><!--[0--><meta name="description" content="The questions a maintainer will actually ask, with answers you can give in your own voice — including the one genuinely open design choice."/><!--]--> <!--[0--><meta property="og:title" content="Answering a reviewer — Async Drop"/><!--]--> <!--[0--><meta property="og:description" content="The questions a maintainer will actually ask, with answers you can give in your own voice — including the one genuinely open design choice."/><!--]--> <!--[0--><meta property="og:url" content="https://andygauge.github.io/async-drop/35"/> <link rel="canonical" href="https://andygauge.github.io/async-drop/35"/><!--]--> <!--[0--><meta property="og:site_name" content="Async Drop"/><!--]--> <meta property="og:type" content="article"/> <!--[-1--><!--]--> <meta name="twitter:card" content="summary"/> <!--[0--><meta name="twitter:title" content="Answering a reviewer — Async Drop"/><!--]--> <!--[0--><meta name="twitter:description" content="The questions a maintainer will actually ask, with answers you can give in your own voice — including the one genuinely open design choice."/><!--]--> <!--[-1--><!--]--><!---->
+		<link href="./_app/immutable/assets/0.BR9e5t1T.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DVD0Jg65.css" rel="stylesheet">
+  </head>
+  <body data-sveltekit-preload-data="hover">
+    <div style="display: contents"><!--[--><!--[0--><!--[--><!--[--><!----> <main class="page svelte-jot9ci" style="transform: translateX(0px);"><header class="top svelte-jot9ci"><a class="mark vt-title svelte-jot9ci" href="./">Async Drop</a> <nav class="top-nav svelte-jot9ci"><a href="./contents">Contents</a> <a href="./glossary">Glossary</a> <a href="./authors">Authors</a></nav></header> <!--[0--><div class="chapter-rail svelte-jot9ci"><div class="chapter-meta svelte-jot9ci"><!--[0--><a class="ch-jump svelte-jot9ci" href="./26" title="Previous chapter (The future the teams intend)"><span class="ch-jump-arrow svelte-jot9ci">←</span> <span class="ch-jump-label">Ch VIII</span></a><!--]--> <div class="ch-current svelte-jot9ci"><span class="ch-num svelte-jot9ci">Chapter IX</span> <span class="ch-title svelte-jot9ci">Closing the union hole</span></div> <!--[0--><a class="ch-jump right svelte-jot9ci" href="./36" title="Next chapter (The dependency you can't resolve)"><span class="ch-jump-label">Ch X</span> <span class="ch-jump-arrow svelte-jot9ci">→</span></a><!--]--></div> <ol class="ch-dots svelte-jot9ci" aria-label="Sections in this chapter"><!--[--><li><a class="dot svelte-jot9ci" href="./31" title="Where a rule like this lives"><span class="sr svelte-jot9ci">31 — Where a rule like this lives</span></a></li><li><a class="dot svelte-jot9ci" href="./32" title="The change, line by line"><span class="sr svelte-jot9ci">32 — The change, line by line</span></a></li><li><a class="dot svelte-jot9ci" href="./33" title="Why it cannot break stable code"><span class="sr svelte-jot9ci">33 — Why it cannot break stable code</span></a></li><li><a class="dot svelte-jot9ci" href="./34" title="The tests, and the miri subtree"><span class="sr svelte-jot9ci">34 — The tests, and the miri subtree</span></a></li><li><a class="dot svelte-jot9ci active" href="./35" title="Answering a reviewer" aria-current="page"><span class="sr svelte-jot9ci">35 — Answering a reviewer</span></a></li><!--]--></ol></div><!--]--> <div class="body svelte-jot9ci"><!--[-1--><!--]--> <div class="number svelte-jot9ci">35</div> <h1 class="title svelte-jot9ci">Answering a reviewer</h1> <!--[0--><p class="gesture svelte-jot9ci"><!---->Owning a change means being able to answer for it without the tool that wrote it.<!----></p><!--]--> <!--[0--><div class="body-text svelte-jot9ci"><!----><p>A contribution is only safe to stand behind if you can defend it yourself. Here are the questions a rustc reviewer is likely to raise and the substance of the answers, so the words can be yours.</p><p>The one honest soft spot is placement and shape. The tracking issue phrases the task as rejecting async-destructible <em>fields</em>, while this patch rejects the <em>impl</em>. The reason is empirical, not a shortcut: bare async-drop fields are already impossible (AsyncDrop requires Drop, Drop excludes Copy, union fields must be Copy-like), so a field check would be dead code today, whereas the direct impl is the case that actually slips through. A reviewer might still prefer the field framing, a different file, or both checks; that is a real design conversation, and the PR description flags it openly rather than hiding it.</p><!----></div><!--]--> <!--[0--><ol class="steps svelte-jot9ci"><!--[--><li class="step svelte-jot9ci"><div class="step-marker svelte-jot9ci" aria-hidden="true">01</div> <div class="step-prose svelte-jot9ci"><!---->Likely review questions and answers:<!----></div> <pre class="step-code svelte-jot9ci"><code class="lang-text svelte-jot9ci">Q: Why coherence/builtin.rs and not check/check.rs (where check_union_fields lives)?
+A: Because we are rejecting the IMPL, and impl validity for Drop/AsyncDrop already
+   lives in visit_implementation_of_drop. check_union_fields rejects FIELDS that
+   need glue; that path is already satisfied transitively (see below).
+
+Q: Aren't async-drop union fields the real target?
+A: They cannot exist today: AsyncDrop requires a Drop impl, Drop conflicts with
+   Copy, and union fields must be Copy-like. So a field-level check would never
+   fire. The live hole is a direct impl AsyncDrop on the union.
+
+Q: Why is rejecting (not supporting) async drop on unions correct?
+A: A union has no async drop glue and the compiler can't know the active field;
+   in sync context the async cleanup is silently skipped. Sync Drop on a union is
+   the supported, deterministic destructor and stays allowed. Matches the FIXME
+   and the tracking-issue item.
+
+Q: Can this affect stable code?
+A: No. Gated behind the incomplete async_drop feature; rejection-only; worst case
+   is a false positive (a compile error), never unsoundness.
+
+Q: Did you run miri?
+A: No — fixtures only, no engine code; the suite didn't run locally (toolchain
+   download failed verification). CI will confirm. Honest about the gap.</code></pre></li><!--]--></ol><!--]--> <!--[0--><footer class="source svelte-jot9ci"><!--[0--><span class="cite svelte-jot9ci"><!---->PR with full diff and the open design question stated for review: AndyGauge/rust#4. Related: FIXME(zetanumbers); tracking issue rust-lang/rust#126482.<!----></span><!--]--> <!--[0--><a class="source-link svelte-jot9ci" href="https://github.com/AndyGauge/rust/pull/4" target="_blank" rel="noopener noreferrer">Source →</a><!--]--></footer><!--]--> <!--[0--><aside class="eli5 svelte-jot9ci"><div class="eli5-label svelte-jot9ci">In plain terms</div> <div class="eli5-body svelte-jot9ci"><!----><p>This page is a cheat-sheet of the questions a Rust maintainer would ask and the real answers — so you can defend the change in your own words. It also admits the one genuinely open choice (reject the whole impl, as done, versus reject the fields) instead of pretending there is only one right answer.</p><!----></div></aside><!--]--> <!--[0--><aside class="ch-next svelte-jot9ci"><div class="ch-next-label svelte-jot9ci">End of Chapter IX</div> <a class="ch-next-link svelte-jot9ci" href="./36"><span class="ch-next-num svelte-jot9ci">Chapter X</span> <span class="ch-next-title svelte-jot9ci">The dependency you can't resolve</span> <span class="ch-next-arrow svelte-jot9ci">→</span></a></aside><!--]--> <!--[-1--><!--]--><!----></div> <footer class="bottom svelte-jot9ci"><div class="nav svelte-jot9ci"><!--[0--><a href="./34" class="nav-link svelte-jot9ci"><span class="arrow svelte-jot9ci">←</span> <span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">34</span> <span class="nav-title svelte-jot9ci">The tests, and the miri subtree</span></span></a><!--]--> <div class="progress svelte-jot9ci"><!--[0--><span class="ch-progress svelte-jot9ci">5/5</span> <span class="divider svelte-jot9ci">·</span><!--]--> <span>35</span><span class="divider svelte-jot9ci">/</span><span>46</span></div> <!--[0--><a href="./36" class="nav-link right svelte-jot9ci"><span class="nav-meta svelte-jot9ci"><span class="nav-num svelte-jot9ci">36</span> <span class="nav-title svelte-jot9ci">What Drop actually promises</span></span> <span class="arrow svelte-jot9ci">→</span></a><!--]--></div> <div class="drag-hint svelte-jot9ci" style="opacity: 0;"><span class="bar svelte-jot9ci" style="transform: scaleX(0);"></span></div></footer></main><!--]--><!----><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_4ceemu = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/async-drop"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.WDkoo8__.js"),
+						import("./_app/immutable/entry/app.VqAqB6Cu.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>
